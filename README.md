@@ -129,7 +129,9 @@ The logo lives at `Assets/images/Logos/PyData_Indore/`:
 | `PyData-Indore-icon-512.png` | PNG favicon fallback + schema.org logo |
 | `PyData-Indore-icon-180.png` | `apple-touch-icon` |
 
-The three PNGs are rasterized from the SVG. To regenerate them after a logo change, render the SVG with a headless browser (e.g. Playwright/Chromium) and recompose onto the target canvases with Pillow — no `cairosvg` or ImageMagick required.
+The [Branding Kit](https://indore.pydata.org/brand/) page (`brand.html`) also offers `PyData-Indore-transparent-2000.png` and `PyData-Indore-logo-kit.zip`; rebuild both after a logo change.
+
+The PNGs are rasterized from the SVG. To regenerate them after a logo change, render the SVG with a headless browser (e.g. Playwright/Chromium) and recompose onto the target canvases with Pillow — no `cairosvg` or ImageMagick required.
 
 ## 📁 Project Structure
 

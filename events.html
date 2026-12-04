@@ -32,7 +32,27 @@ active: "events"
             <div class="upcoming-events-section">
                 <h2>Upcoming Events</h2>
                 <div class="events-list">
-                    <div class="event-card-full" data-type="tech-fest">
+                    <!-- No upcoming events right now — empty state -->
+                    <div class="content-card" style="text-align: center;">
+                        <h3 style="justify-content: center; margin-bottom: var(--space-sm);">Nothing on the calendar — yet</h3>
+                        <p style="color: var(--color-gray-400); margin-bottom: var(--space-lg);">
+                            We're planning what's next. Join us on Meetup to hear about the next one first —
+                            or propose an event you'd like to see.
+                        </p>
+                        <div style="display: flex; gap: var(--space-md); flex-wrap: wrap; justify-content: center;">
+                            <a href="https://www.meetup.com/pydata-indore/" target="_blank" rel="noopener" class="btn btn-primary">Join on Meetup</a>
+                            <a href="#propose" class="btn btn-secondary">Propose an Event</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Past Events -->
+            <div class="past-events-section">
+                <h2>Done Events</h2>
+                <div class="events-list">
+                    <!-- DevFest Indore 2026 — 28 Nov 2026, Essentia — external event, PyData Indore was a Community Partner -->
+                    <div class="event-card-full hackathon-highlight" data-type="tech-fest">
                         <div class="event-date">
                             <span class="date-day">28</span>
                             <span class="date-month">Nov</span>
@@ -41,17 +61,13 @@ active: "events"
                         <div class="event-content">
                             <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-sm);">
                                 <span class="event-type">Developer Festival</span>
-                                <span class="event-status upcoming">Upcoming</span>
+                                <span class="event-status completed">Completed</span>
                                 <span class="event-partner-badge">Community Partner</span>
                             </div>
                             <h3 class="event-title" style="font-size: 1.4rem; margin-bottom: var(--space-sm);">DevFest Indore 2026</h3>
                             <p class="event-description" style="-webkit-line-clamp: 4;">
-                                Technical talks and hands-on labs with the developer community, covering space systems, AI agents, Physical AI, and cloud and systems. PyData Indore is a Community Partner; GDG Indore organizes the event.
+                                A day of technical talks and hands-on labs with the developer community, which covered space systems, AI agents, Physical AI, and cloud and systems. PyData Indore was a Community Partner; GDG Indore organized the event.
                             </p>
-                            <div class="devfest-promo">
-                                <span>Get 10% off your pass</span>
-                                <code>10PYDATAINDORE</code>
-                            </div>
                             <div class="event-meta" style="margin-top: var(--space-md);">
                                 <span>
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -67,7 +83,7 @@ active: "events"
                                         <line x1="8" y1="2" x2="8" y2="6"/>
                                         <line x1="3" y1="10" x2="21" y2="10"/>
                                     </svg>
-                                    Sat, 28 Nov 2026 · Check-in from 9:00 AM
+                                    Sat, 28 Nov 2026
                                 </span>
                                 <span>Organized by GDG Indore</span>
                             </div>
@@ -76,17 +92,15 @@ active: "events"
                             </div>
                         </div>
                         <div class="event-actions">
-                            <a href="/devfest-2026/" class="btn btn-primary">View Event Page</a>
-                            <a href="https://devfest.indore.community/tickets" target="_blank" rel="noopener" class="btn btn-secondary">Tickets</a>
+                            <a href="/devfest-2026/" class="btn btn-secondary">
+                                View Details
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Past Events -->
-            <div class="past-events-section">
-                <h2>Done Events</h2>
-                <div class="events-list">
                     <!-- Hacktoberfest Hack Day — 4 Oct 2026, Walkover, LIC Tower — MLH Hack Days, PyData Indore event -->
                     <div class="event-card-full hackathon-highlight" data-type="hackathon">
                         <div class="event-date">
