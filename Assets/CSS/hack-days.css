@@ -62,7 +62,7 @@
 }
 .hack-poweredby-tag {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.07em;
@@ -74,7 +74,7 @@
 }
 .hack-poweredby-label {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gray-500);
@@ -179,7 +179,7 @@
 }
 .hack-highlight-label {
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gray-500);
@@ -196,7 +196,7 @@
 }
 .hack-highlight-value small {
     display: block;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 400;
     color: var(--color-gray-400);
     font-family: var(--font-mono);
@@ -308,7 +308,7 @@
 .hack-track-num {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-accent);
@@ -324,7 +324,7 @@
 .hack-track-ideas-label {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-gray-500);
@@ -370,7 +370,7 @@
 .hack-track-viasocket-label {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -385,7 +385,7 @@
 .hack-track-ideas code,
 .hack-track-desc code {
     font-family: var(--font-mono);
-    font-size: 0.82em;
+    font-size: max(0.75rem, 0.82em);
     color: var(--color-primary);
     background: var(--color-dark-soft);
     padding: 1px 5px;
@@ -417,7 +417,7 @@
 .hack-prize-badge {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -495,7 +495,7 @@
 }
 .submit-req {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -521,7 +521,7 @@
 }
 .submit-card code {
     font-family: var(--font-mono);
-    font-size: 0.82em;
+    font-size: max(0.75rem, 0.82em);
     color: var(--color-primary);
 }
 .submit-note {
@@ -572,7 +572,7 @@
 .resource-card a:hover { text-decoration: underline; }
 .resource-card code {
     font-family: var(--font-mono);
-    font-size: 0.8em;
+    font-size: max(0.75rem, 0.8em);
     color: var(--color-gray-200);
     background: var(--color-surface);
     padding: 1px 5px;
@@ -584,7 +584,7 @@
     display: inline-flex;
     align-items: center;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;

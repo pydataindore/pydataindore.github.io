@@ -1,0 +1,16 @@
+# Sponsors & partners from all past events — shown once each on /sponsors/.
+# To add one: name, logo, width/height of the logo file, role, events.
+# Optional: url, style (light = white box, venue, enovanto, tall), credit + credit_url.
+- { name: "IDFC FIRST Bank", logo: "/Assets/images/HackDays/IDFC-logo-website.svg", width: 235, height: 83, role: "Powered By", events: "Hacktoberfest Hack Day", url: "https://www.idfcfirstbank.com/" }
+- { name: "SSi Digital Academy", logo: "/Assets/images/HackDays/ssi_digital.png", width: 310, height: 90, role: "Official Sponsor & Venue", events: "Hack Days", url: "https://online.ssidigital.in/" }
+- { name: "JetBrains", logo: "/Assets/images/Logos/JetBrains_white.svg", width: 298, height: 64, role: "Tool Sponsor", events: "Meet #1" }
+- { name: "DataCamp Donates", logo: "/Assets/images/Logos/DataCamp_Donates/DC_Donates_logo_inverted.png", width: 1630, height: 450, role: "Education Partner", events: "Meet #1" }
+- { name: "MLH — Major League Hacking", logo: "/Assets/images/HackDays/mlh-white.svg", width: 311, height: 131, role: "Hackathon League Partner", events: "Hack Days · Hacktoberfest Hack Day", url: "https://mlh.io/" }
+- { name: "Walkover", logo: "/Assets/images/HackDays/Walkoversvg.png", width: 1920, height: 906, role: "Technology & Venue Partner", events: "Hack Days · Hacktoberfest Hack Day", url: "https://walkover.in/", style: "light", credit: "makers of viasocket.com", credit_url: "https://viasocket.com/" }
+- { name: "InfoBeans Foundation", logo: "/Assets/images/Logos/InfoBeansFoundation.png", width: 600, height: 600, role: "Venue Partner", events: "Meet #1", style: "venue" }
+- { name: "Aassay", logo: "/Assets/images/Meetup1/Aassay logo TM.PNG", width: 800, height: 239, role: "Swags & Technology Partner", events: "Meet #1", url: "https://www.linkedin.com/company/aassay/", style: "light", credit: "by Emerging Thoughts Pvt. Ltd.", credit_url: "https://www.linkedin.com/company/emerging-thoughts-private-limited" }
+- { name: "Cloud DevOps Hub", logo: "/Assets/images/HackDays/cloud-devops-hub.jpeg", width: 1600, height: 554, role: "Education Partner", events: "Hacktoberfest Hack Day", url: "https://www.clouddevopshub.com/", style: "light" }
+- { name: "Enovanto", logo: "/Assets/images/Logos/enovanto.png", width: 640, height: 305, role: "Ecosystem & Community Partner", events: "Meet #1 · Hacktoberfest Hack Day", style: "enovanto" }
+- { name: "SlowBros Labs", logo: "/Assets/images/HackDays/slowbros-labs.png", width: 167, height: 67, role: "Community Partner", events: "Hacktoberfest Hack Day", style: "light" }
+- { name: "The Hackers Meetup", logo: "/Assets/images/HackDays/the-hackers-meetup.png", width: 172, height: 123, role: "Community Partner", events: "Hacktoberfest Hack Day", style: "light tall" }
+- { name: "Sous Focus", logo: "/Assets/images/HackDays/sous-focus.png", width: 1080, height: 1080, role: "Official Photography Partner", events: "Hacktoberfest Hack Day", url: "https://www.instagram.com/sous_focus/", style: "light tall" }

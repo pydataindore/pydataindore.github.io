@@ -12,6 +12,8 @@ const THEMES = [
     { id: 'amber',      label: 'Amber Gold',    swatch: 'swatch-amber' },
 ];
 
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function applyTheme(id) {
     if (id === 'lime') {
         document.documentElement.removeAttribute('data-theme');
@@ -137,7 +139,8 @@ function initCarousels() {
 
         function restartAutoplay() {
             if (autoplayTimer) clearInterval(autoplayTimer);
-            if (slides.length > 1) autoplayTimer = setInterval(() => go(1), 5000);
+            if (carousel.contains(document.activeElement)) return;
+            if (slides.length > 1 && !prefersReducedMotion) autoplayTimer = setInterval(() => go(1), 5000);
         }
 
         // Drop slides whose image can't load (e.g. photos not added yet),
@@ -168,6 +171,8 @@ function initCarousels() {
 
         carousel.addEventListener('mouseenter', () => { if (autoplayTimer) clearInterval(autoplayTimer); });
         carousel.addEventListener('mouseleave', restartAutoplay);
+        carousel.addEventListener('focusin', () => { if (autoplayTimer) clearInterval(autoplayTimer); });
+        carousel.addEventListener('focusout', () => setTimeout(restartAutoplay, 0));
 
         // Touch swipe support
         let startX = 0;
@@ -204,34 +209,42 @@ document.addEventListener('DOMContentLoaded', () => {
     handleScroll(); // Initial check
     
     // Mobile navigation toggle
-    if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            navToggle.classList.toggle('active');
-        });
-    }
+    const setMenu = (open) => {
+        navLinks.classList.toggle('active', open);
+        navToggle.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    navToggle.addEventListener('click', () => {
+        setMenu(!navLinks.classList.contains('active'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+            setMenu(false);
+            navToggle.focus();
+        }
+    });
     
     // Close mobile nav when clicking outside
     document.addEventListener('click', (e) => {
         if (!nav.contains(e.target) && navLinks.classList.contains('active')) {
-            navLinks.classList.remove('active');
-            navToggle.classList.remove('active');
+            setMenu(false);
         }
     });
     
     // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             e.preventDefault();
             const target = document.querySelector(this.getAttribute('href'));
             if (target) {
                 target.scrollIntoView({
-                    behavior: 'smooth',
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
                     block: 'start'
                 });
                 // Close mobile nav if open
-                navLinks.classList.remove('active');
-                navToggle.classList.remove('active');
+                setMenu(false);
             }
         });
     });
@@ -252,7 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, observerOptions);
     
     // Observe elements for animation
-    document.querySelectorAll('.visual-card, .event-card, .topic-card, .tier-card, .content-card').forEach(el => {
+    if (!prefersReducedMotion) document.querySelectorAll('.visual-card, .event-card, .topic-card, .tier-card, .content-card').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -275,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const countedEventTypes = new Set(['hackathon', 'meetup', 'workshop']);
 
     filterBtns.forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('active')));
         const filter = btn.dataset.filter;
         const count = [...eventCards].filter(card => {
             const type = card.dataset.type;
@@ -288,8 +302,10 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             // Update active state
-            filterBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            filterBtns.forEach(b => {
+                b.classList.toggle('active', b === btn);
+                b.setAttribute('aria-pressed', String(b === btn));
+            });
             
             const filter = btn.dataset.filter;
             
@@ -431,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formMessage.style.display = 'flex';
             
             // Scroll to message
-            formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            formMessage.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
             
             // Auto-hide success messages after 5 seconds
             if (type === 'success') {
@@ -530,7 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Parallax effect for floating shapes
     const shapes = document.querySelectorAll('.shape');
-    if (shapes.length > 0) {
+    if (shapes.length > 0 && !prefersReducedMotion) {
         window.addEventListener('mousemove', (e) => {
             const x = (e.clientX / window.innerWidth - 0.5) * 2;
             const y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -578,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, { threshold: 0.5 });
     
-    document.querySelectorAll('.stat').forEach(stat => {
+    if (!prefersReducedMotion) document.querySelectorAll('.stat').forEach(stat => {
         statsObserver.observe(stat);
     });
 });

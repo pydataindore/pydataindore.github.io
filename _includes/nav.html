@@ -9,16 +9,16 @@
                 <span class="logo-city">Indore</span>
             </span>
         </a>
-        <button class="nav-toggle" aria-label="Toggle menu">
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
             <span></span><span></span><span></span>
         </button>
-        <ul class="nav-links">
-            <li><a href="/"                 class="{% if page.active == 'home' %}active{% endif %}">Home</a></li>
-            <li><a href="/about/"           class="{% if page.active == 'about' %}active{% endif %}">About</a></li>
-            <li><a href="/events/"          class="{% if page.active == 'events' %}active{% endif %}">Events</a></li>
-            <li><a href="/team/"            class="{% if page.active == 'team' %}active{% endif %}">Team</a></li>
-            <li><a href="/code-of-conduct/" class="{% if page.active == 'coc' %}active{% endif %}">Code of Conduct</a></li>
-            <li><a href="/sponsors/"        class="{% if page.active == 'sponsors' %}active{% endif %}">Sponsors</a></li>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="/"                 {% if page.active == 'home' %}class="active" aria-current="page"{% endif %}>Home</a></li>
+            <li><a href="/about/"           {% if page.active == 'about' %}class="active" aria-current="page"{% endif %}>About</a></li>
+            <li><a href="/events/"          {% if page.active == 'events' %}class="active" aria-current="page"{% endif %}>Events</a></li>
+            <li><a href="/team/"            {% if page.active == 'team' %}class="active" aria-current="page"{% endif %}>Team</a></li>
+            <li><a href="/code-of-conduct/" {% if page.active == 'coc' %}class="active" aria-current="page"{% endif %}>Code of Conduct</a></li>
+            <li><a href="/sponsors/"        {% if page.active == 'sponsors' %}class="active" aria-current="page"{% endif %}>Sponsors</a></li>
             <li><a href="/contact/" class="nav-cta">Get Involved</a></li>
         </ul>
     </div>

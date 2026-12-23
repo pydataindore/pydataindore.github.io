@@ -41,3 +41,18 @@
   ]
 }
 </script>
+{%- unless page.url == "/" or page.noindex -%}
+{%- assign crumb = page.title | split: " | " | first -%}
+{%- if page.event -%}{%- assign crumb = page.event.name -%}{%- endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+    {% if page.event %}{ "@type": "ListItem", "position": 2, "name": "Events", "item": "{{ site.url }}/events/" },{% endif %}
+    { "@type": "ListItem", "position": {% if page.event %}3{% else %}2{% endif %}, "name": {{ crumb | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
+  ]
+}
+</script>
+{%- endunless -%}
