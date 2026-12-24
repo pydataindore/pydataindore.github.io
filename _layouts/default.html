@@ -34,8 +34,13 @@
     <meta name="twitter:description" content="{{ page_desc }}">
     <meta name="twitter:image" content="{{ page_image }}">
 
-    {% include structured-data.html %}
+    {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
 
+    {% include structured-data.html %}
+    {% if page.event %}{% include event-schema.html %}{% endif %}
+
+    {% if page.url == "/" %}<link rel="preload" as="image" type="image/webp" href="/Assets/images/Rajwada-mobile.webp" media="(max-width: 768px)">
+    <link rel="preload" as="image" type="image/webp" href="/Assets/images/Rajwada.webp" media="(min-width: 768.02px)">{% endif %}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,6 +52,7 @@
     {% if page.extra_css %}<link rel="stylesheet" href="{{ page.extra_css }}?v={{ cache_bust }}">{% endif %}
 </head>
 <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
     <div class="grain"></div>
 
     {%- comment -%}
@@ -58,7 +64,9 @@
 
     {% include nav.html %}
 
+    <main id="main" tabindex="-1">
     {{ content }}
+    </main>
 
     {% include footer.html %}
 

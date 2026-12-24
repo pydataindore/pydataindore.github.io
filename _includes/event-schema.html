@@ -1,0 +1,40 @@
+{%- comment -%}
+  Event schema (JSON-LD), driven by an `event:` block in a page's front matter:
+    name, start, end, venue, organizer           (required)
+    address + postal_code, organizer_url, free   (optional)
+  For events where we were only a Community Partner, `organizer` must be the
+  actual host, never PyData Indore.
+{%- endcomment -%}
+{%- assign ev = page.event -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ ev.name | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ page.url | prepend: site.url | jsonify }},
+  "image": {{ page.image | prepend: site.url | jsonify }},
+  "startDate": {{ ev.start | jsonify }},
+  "endDate": {{ ev.end | jsonify }},
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  {% if ev.free %}"isAccessibleForFree": true,{% endif %}
+  "location": {
+    "@type": "Place",
+    "name": {{ ev.venue | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      {% if ev.address %}"streetAddress": {{ ev.address | jsonify }},
+      "postalCode": {{ ev.postal_code | jsonify }},{% endif %}
+      "addressLocality": "Indore",
+      "addressRegion": "Madhya Pradesh",
+      "addressCountry": "IN"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    {% if ev.organizer_url %}"url": {{ ev.organizer_url | jsonify }},{% endif %}
+    "name": {{ ev.organizer | jsonify }}
+  }
+}
+</script>

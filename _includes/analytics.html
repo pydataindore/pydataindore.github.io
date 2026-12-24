@@ -1,37 +1,60 @@
 {%- comment -%}
-  Google Analytics 4 (gtag.js) with Consent Mode v2.
+  Google Analytics 4 — loaded ONLY after the visitor accepts cookies.
   Renders only on the production build AND when site.google_analytics is set,
   so local development never sends data to GA. Set the ID in _config.yml.
 
-  Consent defaults to DENIED. The cookie banner (_includes/cookie-consent.html)
-  flips analytics_storage to 'granted' only after the visitor opts in. A stored
-  choice is honored here, before the first hit, so returning visitors aren't
-  re-tracked or re-prompted incorrectly.
+  Nothing is requested from Google Analytics until pydataAnalytics.load() runs:
+  either below (a stored "granted" choice) or from the cookie banner
+  (_includes/cookie-consent.html). Keep it that way — the privacy policy
+  promises that no usage data is sent without consent.
 {%- endcomment -%}
 {%- if jekyll.environment == "production" and site.google_analytics != "" -%}
-<!-- Google tag (gtag.js) with Consent Mode v2 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  window.pydataAnalytics = (function () {
+    var ID = '{{ site.google_analytics }}';
+    var HOST = '{{ site.url | remove: "https://" }}';
+    var loaded = false;
 
-  // Default: deny all storage until the visitor makes a choice.
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    wait_for_update: 500
-  });
+    function load() {
+      window['ga-disable-' + ID] = false;
+      if (loaded) return;
+      loaded = true;
 
-  // Honor a previously granted choice before the first measurement hit.
-  try {
-    if (localStorage.getItem('pydata-cookie-consent') === 'granted') {
-      gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'granted'
+      });
+      gtag('js', new Date());
+      // Keep cookies on this subdomain so they can be cleared without touching
+      // other pydata.org sites.
+      gtag('config', ID, { cookie_domain: HOST });
+
+      var tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+      document.head.appendChild(tag);
     }
-  } catch (e) {}
 
-  gtag('js', new Date());
-  gtag('config', '{{ site.google_analytics }}', { anonymize_ip: true });
+    function stop() {
+      window['ga-disable-' + ID] = true;
+      var expired = '=; Max-Age=0; path=/; domain=';
+      var own = '_ga_' + ID.replace('G-', '');
+      document.cookie = '_ga' + expired + HOST;
+      document.cookie = own + expired + HOST;
+      // Earlier versions of this site set our cookie on the parent domain. The
+      // shared "_ga" there may belong to other pydata.org sites, so leave it.
+      document.cookie = own + expired + HOST.split('.').slice(-2).join('.');
+    }
+
+    try {
+      if (localStorage.getItem('pydata-cookie-consent') === 'granted') load();
+    } catch (e) {}
+
+    return { load: load, stop: stop };
+  })();
 </script>
 {%- endif -%}

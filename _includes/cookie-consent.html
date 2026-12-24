@@ -1,15 +1,16 @@
 {%- comment -%}
-  Cookie consent banner — paired with _includes/analytics.html (Consent Mode v2).
+  Cookie consent banner — paired with _includes/analytics.html.
   Renders whenever a GA Measurement ID is configured (any environment, so it can
-  be previewed locally). The visitor's choice is stored in localStorage and, on
-  accept, flips GA's analytics_storage consent to 'granted' at runtime.
+  be previewed locally). The choice is stored in localStorage; Accept loads GA,
+  Decline stops it and clears its cookies. The footer's "Cookie Settings" button
+  reopens the banner.
 {%- endcomment -%}
 {%- if site.google_analytics != "" -%}
 <div id="cookie-consent" class="cookie-consent" role="dialog" aria-live="polite"
      aria-label="Cookie consent" hidden>
   <p class="cookie-consent__text">
     We use cookies for anonymous analytics to understand how the community uses
-    this site. No tracking happens until you accept. See our
+    this site. Nothing is tracked unless you accept. See our
     <a href="/privacy-policy/">Privacy Policy</a> for details.
   </p>
   <div class="cookie-consent__actions">
@@ -23,13 +24,16 @@
     var banner = document.getElementById('cookie-consent');
     if (!banner) return;
 
+    var opener = null;
+
     function decide(value) {
       try { localStorage.setItem(KEY, value); } catch (e) {}
-      if (value === 'granted' && typeof gtag === 'function') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+      if (window.pydataAnalytics) {
+        if (value === 'granted') window.pydataAnalytics.load();
+        else window.pydataAnalytics.stop();
       }
       banner.hidden = true;
-      window.dispatchEvent(new CustomEvent('pydata:consent-decided'));
+      if (opener) { opener.focus(); opener = null; }
     }
 
     var stored;
@@ -37,6 +41,13 @@
     if (stored !== 'granted' && stored !== 'denied') {
       banner.hidden = false;
     }
+
+    var settings = document.querySelector('[data-cookie-settings]');
+    if (settings) settings.addEventListener('click', function () {
+      opener = settings;
+      banner.hidden = false;
+      banner.querySelector('[data-consent-reject]').focus();
+    });
 
     banner.querySelector('[data-consent-accept]').addEventListener('click', function () { decide('granted'); });
     banner.querySelector('[data-consent-reject]').addEventListener('click', function () { decide('denied'); });

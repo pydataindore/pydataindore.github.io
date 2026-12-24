@@ -48,7 +48,7 @@
 .partner-notice-label {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-accent);
@@ -84,8 +84,8 @@
 .ikigai-poster-caption {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--color-gray-600);
+    font-size: 0.75rem;
+    color: var(--color-gray-500);
     text-align: center;
     margin-top: var(--space-sm);
     line-height: 1.5;
@@ -109,7 +109,7 @@
 .phase-num {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     letter-spacing: 0.14em;
     color: var(--color-primary);
     margin-bottom: var(--space-sm);
@@ -187,7 +187,7 @@
 
 .ikigai-why dt {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-primary);
